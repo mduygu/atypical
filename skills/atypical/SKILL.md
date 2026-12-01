@@ -1,5 +1,6 @@
 ---
 name: atypical
+disable-model-invocation: true
 description: Generates ideas that are not the model's default answer. Use when the user asks for original, unusual or non-generic ideas, names, product features, game mechanics, story premises or side-project concepts. It first lists the answers a model would most likely give, then generates candidates from four separate engines and lets the user pick.
 ---
 
@@ -22,9 +23,10 @@ Read the brief from the user's message or from $ARGUMENTS.
    missed. Every check in Step 3 uses these tests and nothing else.
 4. Check the constraints in pairs. If two pull against each other, name the
    conflict.
-5. Pick a mode and say which one you picked:
-   - Explore: the user wants options far from the usual.
-   - Build: the user needs something they can ship or use soon.
+5. Do not guess the mode. Ask the user to choose one, unless the brief already
+   says it:
+   - Explore: options far from the usual.
+   - Build: something they can ship or use soon.
 6. Map the defaults on two levels:
    - Answers: the 6 to 8 answers you would most likely give.
    - Concepts: the 2 to 4 ideas underneath those answers. A concept is the
@@ -40,10 +42,11 @@ Show the user, in one message:
 - "Defaults we escape": cliche answers and cliche concepts
 - "Defaults we keep": load-bearing ones (in explore mode, call them
   "Defaults we may challenge")
-- the mode
+- the mode question, unless the brief already answered it
 
-If any constraint is derived or two constraints conflict, ask the user to confirm
-or correct them, and which ones are hard, then wait. Otherwise continue.
+Ask everything in this one message: the mode, and if any constraint is derived or
+two constraints conflict, whether the constraints are right and which ones are
+hard. Then wait. If the brief already settles all of these, continue.
 
 ## Step 2: Generate
 

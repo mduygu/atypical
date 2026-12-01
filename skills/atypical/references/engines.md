@@ -1,9 +1,13 @@
 # Engines
 
 Every engine receives the brief, the constraints, the named conflict if there is
-one, and in build mode the load-bearing defaults to keep. Every engine returns 3
-candidates in the card format from SKILL.md, without the "Escapes" line. Engines
-do not rank candidates and do not comment on how original they are.
+one, in build mode the load-bearing defaults to keep, and in a later round the
+fields and personas already used. Every engine returns 3 candidates, each with
+Title, the idea in at most 40 words, Mechanism and Cause of death. Engines do not
+grade constraints, rank candidates or comment on how original they are.
+
+Make the 3 candidates differ in form as well as content. If the brief asks for a
+name, do not return 3 names built the same way.
 
 ## Tail
 
@@ -17,7 +21,7 @@ For each of the 3 candidates:
 
 1. Name a field far from the brief's own field. Use a different kind of field
    each time, for example a living system, a craft, an institution, a natural
-   process, a game or a ritual.
+   process, a game or a ritual. Skip any field already used in an earlier round.
 2. Name one relation in that field: what acts on what, and why.
 3. Map it onto the brief: what plays each part here.
 4. Build the idea from the mapping, not from the field's look or materials.
@@ -46,7 +50,8 @@ For each of the 3 candidates:
 
 1. Pick a specific person far from the brief's usual audience or maker. Give
    their job and situation in one line. Do not pick the persona a first answer
-   would use, and use a different kind of person each time.
+   would use, and use a different kind of person each time. Skip any persona
+   already used in an earlier round.
 2. Write the idea that person would propose, starting from their own
    constraints, tools and habits.
 

@@ -6,8 +6,11 @@ fields and personas already used. Every engine returns 3 candidates, each with
 Title, the idea in at most 40 words, Mechanism and Cause of death. Engines do not
 grade constraints, rank candidates or comment on how original they are.
 
-Make the 3 candidates differ in form as well as content. If the brief asks for a
-name, do not return 3 names built the same way.
+Make the 3 candidates differ in content. In explore mode, vary their form too.
+In build mode, keep the usual form you were given and vary only the content.
+
+For a name, use words the audience already knows. Find the surprise in where a
+familiar word is used, not in a rare, archaic or technical word.
 
 ## Tail
 

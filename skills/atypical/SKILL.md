@@ -35,6 +35,12 @@ Read the brief from the user's message or from $ARGUMENTS.
    Tag every answer and concept:
    - cliche: common only because it is the first thing anyone says.
    - load-bearing: it exists because it solves a constraint. Name the constraint.
+   Write load-bearing items as the need they meet ("conveys a chain of
+   impact"), never as answer words or example names. Do not put your own new
+   ideas in this list.
+7. In build mode, the usual form of the answer is load-bearing (for example a
+   one-word product name, or a feature that fits the existing product). Escape
+   cliche content, not the form. In explore mode the form may change too.
 
 Show the user, in one message:
 
@@ -57,7 +63,8 @@ Each engine gets only:
 
 - the brief
 - the confirmed constraints and any named conflict
-- in build mode, the load-bearing defaults to keep
+- in build mode, the load-bearing needs and the usual form to keep, written as
+  needs, not as words
 - in a later round, the fields and personas already used
 - its own section of references/engines.md
 
@@ -97,6 +104,19 @@ Then offer:
 - Hybridize: combine picked ideas, then check the result is not a default again.
 - Another round: add the concepts that dominated this round to the escape list,
   not only the words, and run Step 2 again.
+
+## Naming briefs
+
+When the brief asks for a name:
+
+- In Step 1, add two constraints unless the user already gave them: it sounds
+  like a name for this context, and it is not an existing brand.
+- The name should be a word or words the audience already knows. The surprise
+  comes from where a familiar word is used, not from a rare or technical word.
+  A name that needs its meaning explained fails this.
+- In Step 3, if you can search the web, search each surviving name for an
+  existing brand or product and drop the ones you find. Say that one search is
+  not a trademark check.
 
 ## Card format
 

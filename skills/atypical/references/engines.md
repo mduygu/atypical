@@ -6,6 +6,12 @@ fields and personas already used. Every engine returns 3 candidates, each with
 Title, the idea in at most 40 words, Mechanism and Cause of death. Engines do not
 grade constraints, rank candidates or comment on how original they are.
 
+Each engine also gets one technique drawn for this run, with its name and
+description. Use it as a lens on top of your own method: let it choose the field,
+the persona, the conflict or the direction you explore. Name the technique in the
+"Mechanism" line of every candidate it shaped. If a technique does not fit the
+brief at all, say so in one line and work without it.
+
 Make the 3 candidates differ in content. In explore mode, vary their form too.
 In build mode, keep the usual form you were given and vary only the content.
 

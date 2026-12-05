@@ -1,16 +1,38 @@
 ---
 name: atypical
 disable-model-invocation: true
-description: Generates ideas beyond what a plain prompt returns. Use when the user asks for original, unusual or non-generic ideas, names, product features, game mechanics, story premises or side-project concepts. It first runs the brief as a plain prompt to see what the model gives anyway, then generates candidates from four separate engines and shows both side by side so the user can pick.
+description: Generates ideas beyond what a plain prompt returns. Use when the user asks for original, unusual or non-generic ideas, names, product features, game mechanics, story premises or side-project concepts. It runs the brief as a plain prompt first, then generates candidates from four separate engines with techniques drawn at random, shows both side by side, and can pressure-test the idea the user picks.
 ---
 
 # atypical
 
-A plain prompt returns the model's typical answer, and so does a prompt that
-asks it to "be creative". This skill does not guess what the typical answer is.
-It runs the plain prompt first, treats what comes back as the defaults, and then
-looks for ideas outside them with four engines that never see those defaults.
-The user sees both and picks.
+A plain prompt returns the model's typical answer, and so does a prompt that asks
+it to "be creative". This skill does not guess what the typical answer is. It
+runs the plain prompt first, treats what comes back as the defaults, then looks
+for ideas outside them with four engines that never see those defaults. The
+user sees both and picks. A picked idea can then be pressure-tested.
+
+## Files
+
+- references/engines.md: the four engines
+- references/techniques.csv: technique catalog, drawn from by scripts/draw.py
+  (from the BMad Method, MIT, see references/TECHNIQUES-LICENSE.md)
+- references/forge.md: pressure-testing a picked idea
+- references/keepsake.md: the shareable HTML page
+- references/headless.md: running without a person, for benchmarks
+- .atypical/log.md in the user's working directory: memory across runs
+
+## Headless runs
+
+If the arguments contain `--headless`, or another skill or script invoked this
+one with no person present, load references/headless.md and follow it instead of
+the steps below.
+
+## Step 0: Log
+
+Read .atypical/log.md in the working directory if it exists. Note the concepts
+earlier runs already produced for a similar brief. Treat them like cliche
+concepts in Step 4: the user has already seen them.
 
 ## Step 1: Baseline
 
@@ -26,22 +48,26 @@ If you cannot launch subagents, write one plain answer to that prompt yourself
 before doing anything else, and say that the baseline is a single run.
 
 Collect the answers. Merge ones that are the same idea and count how many runs
-gave each one.
+gave each one. Count only results you have actually received.
 
 ## Step 2: Brief, constraints, defaults
 
 1. Restate the brief in one sentence.
-2. List the hard constraints the brief states. If there are none, derive up to 3
+2. If the brief is about a project in the working directory, look at the
+   relevant files before writing constraints. Check what data, interfaces and
+   limits really exist instead of asking the user or trusting a label. Read only
+   what you need.
+3. List the hard constraints the brief states. If there are none, derive up to 3
    about the job: what it must do, who it is for, what it must not break. Mark
    them "derived". Write them as jobs, not solutions.
-3. For each constraint, write a one-line test that decides met, trade-off or
+4. For each constraint, write a one-line test that decides met, trade-off or
    missed. Every check in Step 4 uses these tests and nothing else.
-4. Check the constraints in pairs. If two pull against each other, name the
+5. Check the constraints in pairs. If two pull against each other, name the
    conflict.
-5. Unless the brief already says it, ask for the mode:
+6. Unless the brief already says it, ask for the mode:
    - Explore: options far from the usual.
    - Build: something they can ship or use soon.
-6. Map the defaults from the baseline, not from guesses:
+7. Map the defaults from the baseline, not from guesses:
    - Answers: the baseline answers, with how many of the 3 runs gave each.
    - Concepts: the 2 to 4 ideas underneath them. A concept is the shared
      stance, approach or form that several answers rely on, named in a few
@@ -50,7 +76,7 @@ gave each one.
    - cliche: common only because it is the first thing anyone says.
    - load-bearing: it exists because it solves a constraint. Write it as the
      need it meets, never as answer words or names.
-7. In build mode, the usual form of the answer is load-bearing (for example a
+8. In build mode, the usual form of the answer is load-bearing (for example a
    one-word product name, or a feature that fits the existing product). Escape
    the content of the defaults, not the form.
 
@@ -69,6 +95,15 @@ skill. The rest of the work is about what lies outside them.
 
 ## Step 3: Generate
 
+Draw one technique per engine:
+
+```
+python3 <this skill's folder>/scripts/draw.py --log .atypical/log.md
+```
+
+If you cannot run it, pick one technique per engine from
+references/techniques.csv yourself, avoiding any named in the log.
+
 Run the four engines in references/engines.md: tail, distant domain,
 contradiction, persona.
 
@@ -77,11 +112,12 @@ Each engine gets only:
 - the brief
 - the confirmed constraints and any named conflict
 - in build mode, the load-bearing needs and the usual form, written as needs
+- its drawn technique
 - in a later round, the fields and personas already used
 - its own section of references/engines.md
 
-Never pass the baseline answers or the concepts to an engine. Engines do not
-judge, rank or grade ideas.
+Never pass the baseline answers, the concepts or the log to an engine. Engines
+do not judge, rank or grade ideas.
 
 If you can launch subagents, run one subagent per engine, in parallel. If you
 cannot, run the engines one after another in this conversation.
@@ -95,8 +131,8 @@ an engine is still running.
    others under it as "merged". Do not rewrite candidates.
 2. Give each candidate a concept label: its underlying stance, approach or form
    in a few words.
-3. Drop a candidate if it is the same idea as a baseline answer, or an instance
-   of a cliche concept. A user who wants those already has them from Step 1.
+3. Drop a candidate if it is the same idea as a baseline answer, an instance of a
+   cliche concept, or a concept the log shows the user already saw.
 4. Grade every constraint for every candidate yourself, using the Step 2 tests.
 5. Drop a candidate if it misses a hard constraint. Keep a trade-off only if the
    constraint is not hard or the conflict was named in Step 2.
@@ -112,12 +148,28 @@ End with a short side-by-side table: the baseline answers in one column, the
 card titles with their concepts in the other. Do not rank either side or say
 which is better. Ask the user to pick 1 to 3 from either column. Then offer:
 
-- Elaborate: explain how a picked idea works physically, economically and in
-  people's behavior.
+- Forge: pressure-test a picked idea (references/forge.md).
 - Hybridize: combine picked ideas, then check the result is not a baseline
   answer again.
 - Another round: add the concepts that dominated this round to the escape list
-  and run Step 3 again.
+  and run Step 3 again with new techniques.
+- Keepsake: write the shareable HTML page (references/keepsake.md).
+
+## Step 5: Log
+
+Append one entry to .atypical/log.md (create the folder and file if needed):
+
+```
+## <date> <brief in a few words>
+Mode: <explore | build>
+Baseline concepts: <list>
+Card concepts: <list>
+Techniques: <engine: technique, ...>
+Picked: <titles, or none yet>
+```
+
+Update "Picked" and add a "Forge:" line with the outcome when those happen. Keep
+entries short. Never rewrite earlier entries.
 
 ## Naming briefs
 
@@ -142,7 +194,7 @@ Concept, Beyond and Constraints in Step 4.
 Engine: <tail | distant domain | contradiction | persona>
 Concept: <the underlying stance, approach or form>
 <The idea in at most 40 words.>
-Mechanism: <one sentence on how it works>
+Mechanism: <one sentence on how it works, naming the technique used>
 Beyond: <which baseline answer or concept it goes past, and how>
 Constraints: <each constraint: met | trade-off (why) | missed>
 Cause of death: <the most likely reason it fails, stated so it can be checked>
@@ -151,6 +203,5 @@ Cause of death: <the most likely reason it fails, stated so it can be checked>
 ## Notes
 
 - The user picks. Do not choose the best idea for them.
-- Any likelihood you estimate is for steering only. Do not show numbers to the
-  user as if they were measurements. Repeat counts from Step 1 are real counts
-  and may be shown.
+- Any likelihood you estimate is for steering only. Repeat counts from Step 1
+  are real counts and may be shown.

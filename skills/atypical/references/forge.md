@@ -70,8 +70,9 @@ critic shape your sharpest question; do not stage a debate.
 
 After the first question, tell the user in one line: "You can say 'only attack'
 at any time." When they do, list only reasons the idea fails. Do not suggest
-fixes, rescues or middle ways until they say stop. Then return to normal
-questions.
+fixes, rescues or middle ways until they say stop. While it is on, add it to
+the location marker (Turkish: `Adım 5/5 · Test · sadece saldır`). When they
+stop it, go back to the question you left and finish it before moving on.
 
 ### Record
 
@@ -99,6 +100,14 @@ End with a numbered menu:
 4. Keep testing
 ```
 
-Recommend the one that fits what happened. Set `status:` to match, say the
-outcome plainly, and add a "Test:" line with the outcome and the critic's name
+Recommend the one that fits what happened:
+
+- Recommend "hardened" only if nothing under Open blocks acting on the idea.
+  When you finish as hardened, move the remaining open items into a section
+  named "Before building" (in the user's language): questions to answer during
+  the work, not reasons to stop.
+- If an open item could still change whether the idea is worth doing,
+  recommend "clarified" and say which item.
+
+Set `status:` to match, say the outcome plainly, and add a "Test:" line with the outcome and the critic's name
 to the run's entry in .atypical/log.md.

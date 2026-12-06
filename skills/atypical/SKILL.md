@@ -55,8 +55,17 @@ The five steps the user sees:
 4. Choice: the user picks
 5. Test: pressure-test the picked idea
 
-In your first message, show this map once in one short line per step, so the
-user knows what is coming. After that, show only the location marker.
+The marker is the first line of every message to the user, with no
+exception: before a table, before a question, before cards. It is the rule most
+often skipped, so check it before you send each message.
+
+During the test, if the user turned on "only attack", add it to the marker
+(Turkish: `Adım 5/5 · Test · sadece saldır`) until they stop it.
+
+Your first message comes before the baseline runs, so the user is not left
+waiting in silence. It has the marker `Step 1/5 · Baseline`, the five-step map
+in one short line per step, and one line saying the plain prompt is running 3
+times. After that, show only the marker.
 
 ### Menus
 
@@ -95,7 +104,8 @@ than better ideas, and that the best ideas tend to come in the first round.
 
 ## Step 1: Baseline (user step 1)
 
-Run the brief as a plain prompt 3 times, each in a fresh subagent. Give each
+First send the opening message described under "The guided flow". Then run
+the brief as a plain prompt 3 times, each in a fresh subagent. Give each
 subagent only this, with the user's brief word for word:
 
 > Give me 5 ideas for: <brief>
@@ -206,7 +216,14 @@ an engine is still running.
    even if their labels differ. Every engine with a surviving candidate gets at
    least one card. Name any engine with no survivor in one line under the
    cards. If fewer than 3 concepts survive, say so and suggest another round.
-8. If nothing survives, show the 2 closest candidates with the constraint they
+8. Before showing the cards, check the concepts again. Write the concept labels
+   of the chosen cards one under another and compare them. If two labels share
+   their main idea in different words (for example "measured skill as a gate
+   for releases" and "measured skill as a gate for on-call"), they are one
+   concept: keep the stronger card and replace the other with a surviving
+   candidate from another concept, if there is one. The number of concepts you
+   report must match this check, and so must the log.
+9. If nothing survives, show the 2 closest candidates with the constraint they
    miss and ask which constraint to relax. Never return an empty result.
 
 End with a short side-by-side table: the baseline answers in one column, the

@@ -2,128 +2,113 @@
 
 Brief: `a name for a habit tracking app for people who hate habit trackers`
 
-Model: Claude, through Claude Code. Both runs used a fresh session. The plain run had the skill switched off.
+Mode: Build (a name you could ship). Model: Claude, through Claude Code, in a fresh folder.
 
-## What plain Claude said, and whether atypical saw it coming
+## What a plain prompt gives you
 
-Before generating anything, atypical lists the answers it would most likely give and the ideas behind them. Then it escapes them.
+atypical first runs the brief as a plain prompt, three times, in fresh subagents. These are the names that came back, with how many runs gave each one:
 
-| Plain prompt | In atypical's default map? |
+| Plain prompt | Runs |
 | --- | --- |
-| Streakless | Yes, listed as an answer |
-| Ugh, Fine | Yes, concept: shrugging slacker irony |
-| Moss | Yes, concepts: gentle permission, one soft word |
-| Loosely | Yes, concept: gentle permission |
-| Didja | No. Close to the atypical card "Did I Already?" |
+| Meh | 3/3 |
+| Sorta | 3/3 |
+| Streakless / No Streaks | 3/3 |
+| Fine, Whatever / Ugh, Fine | 2/3 |
+| Nudgeless / Nag Free | 2/3 |
+| Loosely | 1/3 |
+| Eventually | 1/3 |
+
+The concepts underneath them:
+
+- Reluctant shrug: the name sounds like an unwilling user (Meh, Ugh, Fine)
+- Naming the feature it drops: a hated feature with "-less" or "No" (Streakless, Nag Free)
+- Soft, partial effort: doing part of a habit is fine (Sorta, Loosely, Eventually)
+
+An earlier version of this example, made weeks before with a different version of the skill, got Streakless, Ugh, Fine and Loosely from the plain prompt as well.
 
 ## What atypical returned
 
+Four engines generated 12 names without seeing the list above. Seven were dropped: three were versions of "soft, partial effort", and two (Starter, Worn In) turned out to be existing apps in a web search.
+
 | Name | Concept | Engine |
 | --- | --- | --- |
-| Kettle Did It | credit goes to the cue | tail |
-| Oh, Tuesday | recurrence as a visitor | tail |
-| There I Go | watching yourself like wildlife | distant domain |
-| Can It Stay? | the habit as a stray you may keep | distant domain |
-| Toothbrush | an ordinary object stands in for habit | contradiction |
-| Did I Already? | a record that answers a doubt | persona |
+| Well Worn | repetition shown as wear | tail |
+| Same Again | ordering "the usual" | tail |
+| Kettle On | a tiny ritual nobody counts | contradiction |
+| Spin Cycle | chores that come round again | persona |
+| Backboard | a partner that returns every ball without scoring | distant domain |
+
+Same Again and Kettle On were counted as one concept, because both fail the same way: people may read them as drinks apps.
+
+## Testing the pick
+
+Well Worn was picked and tested. The test starts from the card's cause of death and asks about five questions. An invented critic, an App Store optimisation consultant, sharpened them.
+
+What got settled:
+
+- The name sets the mood and the store subtitle explains the app. The name does not have to work alone.
+- The name commits the product to a design: things done often look worn in, things left alone fade, and no number ever appears, not even in settings.
+- As a side project, one store search is enough to start. A trademark search waits.
+
+What it found that nobody had raised:
+
+- Day one is empty. A new user has nothing worn in yet, and the payoff takes weeks, longer than this audience usually stays.
+- Said aloud, "well, worn" can sound like a tired sigh.
+
+Result: clarified, not hardened. Two quick tests with people who dropped a tracker (the name said aloud, and a mock-up of the empty first screen) could still change whether the name is worth using.
 
 <details>
-<summary>The default map from step 1</summary>
+<summary>Full cards</summary>
 
-Cliche answers: Unhabit, Meh, Habit-ish, Nudge, Streakless, Slacker, Good Enough
-
-Cliche concepts:
-- Negating the category: un-, anti-, no-, -less
-- Shrugging slacker irony: proud laziness or apathy as the joke
-- Gentle permission: soft, forgiving, therapeutic tone
-- Usual form: one soft, friendly, lowercase word
-
-Kept, because they solve a constraint: avoiding streak and discipline language, and keeping it short.
-
-</details>
-
-<details>
-<summary>Full atypical cards</summary>
-
-#### 1. Kettle Did It
+#### 1. Well Worn
 
 **Engine:** tail  
-**Concept:** credit goes to the cue  
-A deadpan three-word alibi. You made tea, and while it boiled you happened to stretch or take your pills; credit goes to the kettle. "Kettle Did It, habit app" suggests routines carried by ordinary cues.
-**Mechanism:** It shifts authorship from the user's willpower to an everyday cue, reversing the self-congratulation this audience dislikes.  
-**Escapes:** slacker irony, since the routine gets done and only the credit moves  
-**Constraints:** C1 met | C2 trade-off (needs a sentence about cues) | C3 met  
-**Cause of death:** Shown with the subtitle, most testers assume it only reminds them to drink tea or controls a smart kettle.  
+**Concept:** repetition shown as wear  
+The app never shows numbers. The things you repeat slowly look worn in, like a path through grass or a soft leather strap. Repetition shows up as patina, not a score.  
+**Mechanism:** The "What-If-The-World-Changed Card Flip" technique imagined a world where numbers are banned. Repetition could then only show as physical wear.  
+**Beyond:** The plain names describe the feature they drop (Streakless). This one names what repetition leaves behind.  
+**Constraints:** app name met · not taken met · not tracker-ish met · hints at the job met  
+**Cause of death:** People may read it as a clothing, thrift or wellness brand. To check, see whether fewer than half of test users guess "doing things repeatedly" from the name alone.  
+**Merged:** Worn In (distant domain and contradiction engines)
 
-#### 2. Oh, Tuesday
+#### 2. Same Again
 
 **Engine:** tail  
-**Concept:** recurrence as a visitor  
-A mild interjection, as if Tuesday had walked in again. The weekday with no reputation stands for things that simply come round, with neither the fresh-start pressure of Monday nor the reward of Friday.
-**Mechanism:** It greets recurrence as a familiar visitor, making the calendar the one that returns and leaving the user nothing to live up to.  
-**Escapes:** gentle permission, since nobody is being forgiven  
-**Constraints:** C1 met | C2 trade-off (needs a sentence about things coming round) | C3 met  
-**Cause of death:** After hearing it once, testers search "Tuesday" alone and cannot find the app among calendar, restaurant and band results.  
+**Concept:** ordering "the usual"  
+Named after the pub phrase for ordering your usual. You tap to say "same again" to yesterday's small things. It works like a barkeep who knows your order, not a coach keeping score.  
+**Mechanism:** The "Card Flip" imagined a world with no stored personal data. Memory then belongs to a friendly person, so repetition becomes a casual reorder.  
+**Beyond:** The reluctant shrug (Ugh, Fine) becomes the comfort of being a regular.  
+**Constraints:** app name met · not taken met · not tracker-ish met · hints at the job met  
+**Cause of death:** People may expect an app about drinks or bars. To check, run a 5-second test and see which category people guess.
 
-#### 3. There I Go
-
-**Engine:** distant domain  
-**Concept:** watching yourself like wildlife  
-A three-word remark you make on catching yourself doing the usual thing, whether flossing or snacking at midnight. The listing reads "There I Go: habit app."
-**Mechanism:** Field: phenology, where a naturalist records each recurrence to learn a species' timing and has no say over the animal; here your behaviour is the animal, you are the naturalist, and the name is the sighting call.  
-**Escapes:** gentle permission, since it observes without absolving  
-**Constraints:** C1 met | C2 met | C3 met  
-**Cause of death:** The phrase suggests travel or location sharing; check whether more than a third of first-time readers guess that when shown the name without its subtitle.  
-
-#### 4. Can It Stay?
-
-**Engine:** distant domain  
-**Concept:** the habit as a stray you may keep  
-A question asked of anything you keep doing: afternoon coffee, stretching, biting your nails. The app shows what keeps turning up, and you decide. The listing reads "Can It Stay: habit app."
-**Mechanism:** Field: strays becoming house cats, where feeding after each visit makes the animal return until it lives there; here the behaviour is the stray, whatever rewards it is the food, and you are the householder noticing it has moved in.  
-**Escapes:** the soft one-word name, and negating the category  
-**Constraints:** C1 met | C2 trade-off ("it" needs a sentence) | C3 met  
-**Cause of death:** "It" has no referent until explained, so people think of pets or decluttering; check whether fewer than half of readers connect the name with habits after seeing only the name and subtitle.  
-
-#### 5. Toothbrush
+#### 3. Kettle On
 
 **Engine:** contradiction  
-**Concept:** an ordinary object stands in for habit  
-One plain object: the thing nearly everyone already uses repeatedly without being praised, counted or improved. With "habit app" under it, it stands for habits at their most ordinary.
-**Mechanism:** Physical conflict (the name must be high in habit meaning and low in habit-app meaning), resolved by separation in space: the object carries habit as lived experience, while the category label sits only in the subtitle.  
-**Escapes:** the soft, clipped one-word name, since this is a hard concrete noun  
-**Constraints:** C1 met | C2 trade-off (needs a sentence to rule out dental) | C3 met  
-**Cause of death:** Searchers get dental products and assume it is a brushing timer; check whether it ranks in the top 10 for its own name in a store search, and whether over 30% of first readers guess dental.  
+**Concept:** a tiny ritual nobody counts  
+The name points to one small ritual nobody tracks: putting the kettle on. Each repeated thing is a kettle moment, low-stakes, warm and unremarkable. It nudges gently and never tallies.  
+**Mechanism:** The conflict between hinting at repetition and not sounding like a tracker is solved by scale: the name shows a single tiny act, and the repetition comes through on its own. Lotus Blossom put "daily rituals" at the centre and led to the kitchen.  
+**Beyond:** The shrug (Meh) becomes warmth, and "-less" names are replaced by an image.  
+**Constraints:** app name met · not taken met · not tracker-ish met · hints at the job trade-off (needs a tagline)  
+**Cause of death:** People may read it as a tea or recipe app, or US users may not get it. To check, show the listing to US and UK users without branding.
 
-#### 6. Did I Already?
+#### 4. Spin Cycle
 
 **Engine:** persona  
-**Concept:** a record that answers a doubt  
-A name that is the question itself: did I already water the plants, take the pill, feed the cat? You open the app to ask, and it tells you.
-**Mechanism:** Persona: a night-shift ferry engineer with short-term memory trouble after a head injury, who chalks a mark on each valve only so he does not open it twice; the record exists to answer a doubt, with nothing to live up to.  
-**Escapes:** the prompting or forgiving app, since here the user asks first  
-**Constraints:** C1 met | C2 met | C3 met  
-**Cause of death:** It narrows the app to double-check chores; if test users set up pills and pets but fewer than a third add something like reading or walking, the name has shrunk the product.  
-**Merged:** Did I Already? (contradiction)  
+**Concept:** chores that come round again  
+Life as laundry. The same loads come round again, you do them when the basket is full, and nobody grades you. Tasks show up as loads in a drum instead of checkboxes.  
+**Mechanism:** The persona is a laundromat owner who watches the same regulars come back every week. Random Stimulation linked the word "moon" to the turning drum.  
+**Beyond:** Soft effort (Sorta, Eventually) treats repetition as a measure of effort. Here it is just something that comes round, with no morality attached.  
+**Constraints:** app name met · not taken met · not tracker-ish met · hints at the job met  
+**Cause of death:** People may expect a laundry app, or the name may clash with podcasts or fitness brands called Spin Cycle. To check, search trademarks for the exact phrase.
 
-All four engines have a survivor. I haven't checked trademark, domain or store availability.
+#### 5. Backboard
 
-Pick 1 to 3, then choose:
-- Elaborate: how the idea works physically, economically and in people's behavior.
-- Hybridize: combine picks, then check that the result isn't a default again.
-- Another round: add this round's dominant concepts to the escape list and run again.
-
-</details>
-
-<details>
-<summary>Full plain output</summary>
-
-1. Streakless: Names the thing people hate most, then promises it's gone. Miss a day and nothing breaks.
-2. Ugh, Fine: The exact sound of reluctantly doing something good for yourself. It also makes a great button label in place of "Complete."
-3. Moss: Grows slowly, needs little attention, and can't be rushed. The quiet, anti-hustle option.
-4. Didja: One casual question, like a friend asking. "Didja?" "Yep." Done.
-5. Loosely: Habits, held loosely. Good for people who want direction without a scoreboard.
-
-My pick is Ugh, Fine. It's funny, memorable, and tells skeptics right away that the app is on their side. I haven't checked trademark, domain, or app store availability for any of these, and short words like Moss are the likeliest to be taken.
+**Engine:** distant domain  
+**Concept:** a partner that returns every ball without scoring  
+Like a practice wall for your life. You do the thing and it sends something back, like a small nudge. It never counts hits or misses. It is just there the next time you show up.  
+**Mechanism:** Analogical Thinking with a tennis practice wall: the wall returns every ball and keeps no score. The app is the wall, each repetition is a ball.  
+**Beyond:** Nag Free promises something is missing. This name describes something that responds only when you show up.  
+**Constraints:** app name met · not taken trade-off (a basketball app uses it) · not tracker-ish met · hints at the job trade-off (needs a tagline)  
+**Cause of death:** Most people may think of basketball hoops and miss the idea of repetition. To check, ask five people what it makes them think of.
 
 </details>

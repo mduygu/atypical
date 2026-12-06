@@ -8,6 +8,20 @@
 
 Ask a model for ideas and you get its most typical answers. Ask it to "be creative" and you get the typical answer to that prompt instead. atypical is a Claude Code skill that takes a different route: it first runs your brief as a plain prompt, treats what comes back as the defaults, and then looks for ideas outside them. You see both side by side and pick.
 
+## Example
+
+Brief: *a name for a habit tracking app for people who hate habit trackers* (Build mode)
+
+| A plain prompt gives you (3 runs) | atypical gives you |
+| --- | --- |
+| Meh (3/3) | Well Worn |
+| Sorta (3/3) | Same Again |
+| Streakless (3/3) | Spin Cycle |
+| Ugh, Fine (2/3) | Backboard |
+| Nag Free (2/3) | Kettle On |
+
+Each card also comes with its concept, how it was made and the most likely reason it fails. Full run: [examples/habit-tracker-name.md](examples/habit-tracker-name.md).
+
 ## How it works
 
 A run has five steps. The skill leads you through them, shows where you are, and ends each step with a short numbered menu.

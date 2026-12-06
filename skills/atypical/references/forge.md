@@ -1,9 +1,26 @@
-# Forge
+# Test
 
-Pressure-test one picked idea until the user can act on it with conviction or
-drop it. Adapted from the BMad Method's forge-idea skill.
+Pressure-test one picked idea until the user can act on it or drop it. Keep the
+location marker (`Step 5/5 · Test`, in the user's language) on every message.
 
-## Start
+## Choose the path
+
+If a skill named `bmad-forge-idea` is available in this session (the user has
+the BMad Method installed), offer it in a numbered menu:
+
+```
+1. Quick test here: about 5 questions (recommended for a first look)
+2. Deep test with BMad forge-idea: longer, with attack and defend roles
+```
+
+For option 2, invoke `bmad-forge-idea` and give it: the card (title, idea,
+mechanism), its cause of death, the confirmed constraints, and that its first
+question should test the cause of death. When it finishes, add its outcome to
+the run's entry in .atypical/log.md.
+
+If that skill is not available, run the quick test below without asking.
+
+## Quick test
 
 Create `.atypical/forge-<slug>.md`:
 
@@ -22,52 +39,66 @@ status: open
 ## Open
 ```
 
-Start with the card's "Cause of death". It is the claim most likely to kill the
-idea, so test it first.
+Translate the section names into the user's language.
 
-## The questions
+### Questions
 
+- Start with the card's "Cause of death". It is the claim most likely to kill
+  the idea, so test it first.
 - Ask one question at a time, in the order the answers depend on each other.
-- Give your own best answer with each question, so the user can accept, reject
-  or correct it instead of starting from nothing.
+  Aim for about 5 questions. After 5, offer to finish or go on.
+- Give your own best answer with each question, so the user can reply "ok",
+  reject it or correct it instead of starting from nothing.
 - Find answers yourself when you can. If the idea concerns a project in the
   working directory, check its files instead of asking.
 - When a term is vague or means two things, ask the user to pick one meaning
   before going on.
+- Any number about people's behavior that you did not measure (rates, shares,
+  counts) is an assumption. Say "for example" or "if", and add a way to check
+  it. Never present it as a finding.
 - Do not praise and do not agree to keep things smooth. For each answer, either
   press on the weak point or build on the strong one.
-- The user can say "attack this" (only look for failures until they stop it),
-  "defend this" (argue for the strongest version) or "switch roles".
 
-## Two voices
+### The critic
 
-Each question is informed by two voices that you write yourself:
+Write one outside critic for the test: a competitor, a skeptical budget owner,
+someone who has seen this fail before. Give them a name and one line of
+background. Use a name not listed in the log's earlier "Test:" lines. Let the
+critic shape your sharpest question; do not stage a debate.
 
-- an expert whose field fits the current question
-- an outside critic you make up for it, such as a competitor, a skeptical
-  budget owner or someone who has seen this fail before; give them a name
+### Only attack
 
-Use them to find sharper objections and better defenses, then ask your next
-question. Do not let it become a panel debate.
+After the first question, tell the user in one line: "You can say 'only attack'
+at any time." When they do, list only reasons the idea fails. Do not suggest
+fixes, rescues or middle ways until they say stop. Then return to normal
+questions.
 
-## Record
+### Record
 
 Add one bullet to the file the moment something lands, in the user's meaning,
 with the reason:
 
-- Locked: a decision the user settled
+- Locked: a decision the user settled. Every rule or point the user adds in
+  their own words goes here, even if you did not ask for it.
 - Rejected: an option that was dropped, and why
 - Weak points: a crack that is still there after scrutiny
 - Open: a question not yet resolved
 
-## Exits
+Before finishing, check that every point the user made during the test is in
+the file. Keep all four sections; write "none" (in the user's language) under
+an empty one.
 
-- Hardened: the idea holds and is specific enough to act on. Cut the Open
-  section and anything that does not matter for building it. Set
-  `status: hardened`.
-- Killed: it does not hold. Say so plainly, put the cause under Rejected, set
-  `status: killed`.
-- Clarified: the user understands it better but there is nothing to act on.
-  Set `status: clarified`.
+### Finish
 
-Add the outcome to the run's entry in .atypical/log.md.
+End with a numbered menu:
+
+```
+1. Finish: the idea holds and I can act on it (hardened)
+2. Drop it: it does not hold (killed)
+3. Finish without a decision: I understand it better (clarified)
+4. Keep testing
+```
+
+Recommend the one that fits what happened. Set `status:` to match, say the
+outcome plainly, and add a "Test:" line with the outcome and the critic's name
+to the run's entry in .atypical/log.md.

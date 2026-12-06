@@ -2,9 +2,11 @@
 """Draw one technique per engine from references/techniques.csv.
 
 Techniques whose names already appear in the project log are skipped, so
-repeated runs use different lenses. Prints JSON: {engine: {name, category, description}}.
+repeated runs use different lenses. Techniques that only suit personal briefs
+are skipped unless the brief is personal, and techniques that fit the brief
+kind are preferred. Prints JSON: {engine: {name, category, description}}.
 
-Usage: python3 draw.py [--log PATH]
+Usage: python3 draw.py [--log PATH] [--kind product|name|personal|technical|other]
 """
 import argparse
 import csv
@@ -19,24 +21,42 @@ ENGINE_CATEGORIES = {
     "persona": ["theatrical", "introspective_delight", "collaborative"],
 }
 
+KIND_FIT = {
+    "product": {"feature", "novel"},
+    "name": {"novel"},
+    "personal": {"personal", "unstuck", "novel"},
+    "technical": {"diagnosis", "strategy", "feature"},
+    "other": set(),
+}
+
+
+def tags(row):
+    return {t for t in row["good_for"].split("|") if t}
+
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--log", default=".atypical/log.md")
+    parser.add_argument("--kind", default="other")
     args = parser.parse_args()
 
     catalog = pathlib.Path(__file__).resolve().parent.parent / "references" / "techniques.csv"
     with catalog.open(newline="", encoding="utf-8") as f:
         rows = [r for r in csv.DictReader(f) if r["audience"] != "group"]
 
+    if args.kind != "personal":
+        rows = [r for r in rows if not tags(r) <= {"personal"}]
+
     log = pathlib.Path(args.log)
     used_text = log.read_text(encoding="utf-8") if log.exists() else ""
+    fit = KIND_FIT.get(args.kind, set())
 
     picks = {}
     for engine, categories in ENGINE_CATEGORIES.items():
         pool = [r for r in rows if r["category"] in categories]
         fresh = [r for r in pool if r["technique_name"] not in used_text]
-        choice = random.choice(fresh or pool)
+        fitting = [r for r in fresh if tags(r) & fit] if fit else []
+        choice = random.choice(fitting or fresh or pool)
         picks[engine] = {
             "name": choice["technique_name"],
             "category": choice["category"],

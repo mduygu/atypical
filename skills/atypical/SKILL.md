@@ -26,15 +26,74 @@ user sees both and picks. A picked idea can then be pressure-tested.
 
 If the arguments contain `--headless`, or another skill or script invoked this
 one with no person present, load references/headless.md and follow it instead of
-the steps below.
+the guided flow below.
 
-## Step 0: Log
+## Language
+
+Detect the language of the user's brief and use it for everything the user
+sees: step names, mode names, menus, card field names, tables and the log
+entries. Translate the labels in this file; do not show English labels to a
+user who wrote in another language. Keep the brief's own wording when you quote
+it. If the user switches language, switch with them.
+
+Subagents (baseline and engines) get their instructions in English, with the
+brief word for word, and are told to answer in the brief's language.
+
+## The guided flow
+
+The user may not know how this skill works. Lead them through five steps and
+show where they are. Start every message you send to the user with a one-line
+location marker in their language, for example:
+
+`Step 2/5 · Constraints` (Turkish: `Adım 2/5 · Kısıtlar`)
+
+The five steps the user sees:
+
+1. Baseline: what a plain prompt gives
+2. Constraints: brief, constraints, mode
+3. Ideas: the cards
+4. Choice: the user picks
+5. Test: pressure-test the picked idea
+
+In your first message, show this map once in one short line per step, so the
+user knows what is coming. After that, show only the location marker.
+
+### Menus
+
+At the end of every step that waits for the user, show a numbered menu in plain
+language. Put the option you recommend first and mark it as recommended. Each
+option is one line saying what will happen, not the name of an internal step.
+The user can answer with a number or in their own words; accept both.
+
+Introduce a free-text command only at the moment it becomes useful, in one line
+(for example, during the test: "You can say 'only attack' at any time.").
+
+### Help
+
+If the user writes "help" (or the word in their language, such as "yardım"),
+show the five steps, mark the current one, list what they can say at this point,
+and then repeat the current menu. Do not restart the run.
+
+### Modes
+
+Name the two modes in the user's language with one line each:
+
+- Explore: options far from the usual. Good for discovering directions.
+- Build: something they can ship or use soon. The usual form stays, the
+  content changes.
+
+## Step 0: Log (silent)
 
 Read .atypical/log.md in the working directory if it exists. Note the concepts
-earlier runs already produced for a similar brief. Treat them like cliche
-concepts in Step 4: the user has already seen them.
+earlier runs already produced for a similar brief, and the critic names used in
+earlier tests. Treat those concepts like cliche concepts in Step 4: the user has
+already seen them.
 
-## Step 1: Baseline
+Count earlier runs of the same or a very similar brief. If this is the third run
+or later, tell the user in one line that later rounds usually add variety rather
+than better ideas, and that the best ideas tend to come in the first round.
+
+## Step 1: Baseline (user step 1)
 
 Run the brief as a plain prompt 3 times, each in a fresh subagent. Give each
 subagent only this, with the user's brief word for word:
@@ -50,23 +109,24 @@ before doing anything else, and say that the baseline is a single run.
 Collect the answers. Merge ones that are the same idea and count how many runs
 gave each one. Count only results you have actually received.
 
-## Step 2: Brief, constraints, defaults
+## Step 2: Brief, constraints, defaults (user step 2)
 
 1. Restate the brief in one sentence.
-2. If the brief is about a project in the working directory, look at the
+2. Classify the brief as one kind: product (a feature, product or service),
+   name, personal (the user's own life, habits or choices), technical (a system,
+   architecture or engineering problem), or other. Step 3 uses this.
+3. If the brief is about a project in the working directory, look at the
    relevant files before writing constraints. Check what data, interfaces and
    limits really exist instead of asking the user or trusting a label. Read only
-   what you need.
-3. List the hard constraints the brief states. If there are none, derive up to 3
+   what you need. Facts from earlier tests in the log (such as which data
+   fields exist) count too.
+4. List the hard constraints the brief states. If there are none, derive up to 3
    about the job: what it must do, who it is for, what it must not break. Mark
    them "derived". Write them as jobs, not solutions.
-4. For each constraint, write a one-line test that decides met, trade-off or
+5. For each constraint, write a one-line test that decides met, trade-off or
    missed. Every check in Step 4 uses these tests and nothing else.
-5. Check the constraints in pairs. If two pull against each other, name the
+6. Check the constraints in pairs. If two pull against each other, name the
    conflict.
-6. Unless the brief already says it, ask for the mode:
-   - Explore: options far from the usual.
-   - Build: something they can ship or use soon.
 7. Map the defaults from the baseline, not from guesses:
    - Answers: the baseline answers, with how many of the 3 runs gave each.
    - Concepts: the 2 to 4 ideas underneath them. A concept is the shared
@@ -85,24 +145,27 @@ Show the user, in one message:
 - "What a plain prompt gives you": the baseline answers, with repeat counts
 - the concepts underneath, tagged
 - the brief, the constraints and their tests
-- the questions: the mode, and if any constraint is derived or two conflict,
-  whether the constraints are right and which ones are hard
+- a numbered menu with the open questions: the mode (unless the brief settles
+  it), and if any constraint is derived or two conflict, whether the
+  constraints are right and which ones are hard. Give your recommended answer
+  for each so the user can reply "ok".
 
 Then wait. If the brief already settles all of these, continue.
 
 Baseline answers are not bad ideas. They are what the user gets without this
 skill. The rest of the work is about what lies outside them.
 
-## Step 3: Generate
+## Step 3: Generate (user step 3)
 
-Draw one technique per engine:
+Draw one technique per engine, passing the brief kind from Step 2:
 
 ```
-python3 <this skill's folder>/scripts/draw.py --log .atypical/log.md
+python3 <this skill's folder>/scripts/draw.py --log .atypical/log.md --kind <kind>
 ```
 
 If you cannot run it, pick one technique per engine from
-references/techniques.csv yourself, avoiding any named in the log.
+references/techniques.csv yourself, avoiding any named in the log and any whose
+good_for is only "personal" unless the brief is personal.
 
 Run the four engines in references/engines.md: tail, distant domain,
 contradiction, persona.
@@ -125,7 +188,7 @@ cannot, run the engines one after another in this conversation.
 Wait until every engine has returned. Do not start Step 4 or show any card while
 an engine is still running.
 
-## Step 4: Cards and choice
+## Step 4: Cards and choice (user steps 3 and 4)
 
 1. Group near-duplicates. Keep one candidate per group word for word and list the
    others under it as "merged". Do not rewrite candidates.
@@ -137,39 +200,63 @@ an engine is still running.
 5. Drop a candidate if it misses a hard constraint. Keep a trade-off only if the
    constraint is not hard or the conflict was named in Step 2.
 6. Fill in the "Beyond" line for each remaining card.
-7. Show 5 to 6 cards that cover at least 3 different concepts. Every engine with
-   a surviving candidate gets at least one card. Name any engine with no
-   survivor in one line under the cards. If fewer than 3 concepts survive, say
-   so and suggest another round.
+7. Show 5 to 6 cards that cover at least 3 different concepts. Cards that
+   depend on the same input (for example all need the user to have written
+   notes) or share the same cause of death count as one concept for this rule,
+   even if their labels differ. Every engine with a surviving candidate gets at
+   least one card. Name any engine with no survivor in one line under the
+   cards. If fewer than 3 concepts survive, say so and suggest another round.
 8. If nothing survives, show the 2 closest candidates with the constraint they
    miss and ask which constraint to relax. Never return an empty result.
 
 End with a short side-by-side table: the baseline answers in one column, the
 card titles with their concepts in the other. Do not rank either side or say
-which is better. Ask the user to pick 1 to 3 from either column. Then offer:
+which is better.
 
-- Forge: pressure-test a picked idea (references/forge.md).
-- Hybridize: combine picked ideas, then check the result is not a baseline
-  answer again.
-- Another round: add the concepts that dominated this round to the escape list
-  and run Step 3 again with new techniques.
-- Keepsake: write the shareable HTML page (references/keepsake.md).
+Then show the choice menu (user step 4), in the user's language, for example:
 
-## Step 5: Log
+```
+Step 4/5 · Choice
+Pick 1 to 3 ideas from either column by number or name, then:
+1. Test the idea you picked: I ask a few sharp questions and record what
+   holds (recommended)
+2. Combine the ideas you picked into one
+3. Another round: new ideas, skipping everything seen so far
+4. Save a shareable page with both columns
+```
 
-Append one entry to .atypical/log.md (create the folder and file if needed):
+If the user only names a card, treat it as option 1 for that card.
+
+- Option 1 goes to Step 5.
+- Option 2: combine the picked ideas, then check the result is not a baseline
+  answer again, and show it as a card.
+- Option 3: add the concepts that dominated this round to the escape list and
+  run Step 3 again with new techniques.
+- Option 4: references/keepsake.md.
+
+## Step 5: Test (user step 5)
+
+Load references/forge.md and follow it.
+
+## Log (silent)
+
+Append one entry to .atypical/log.md after Step 4 (create the folder and file if
+needed):
 
 ```
 ## <date> <brief in a few words>
 Mode: <explore | build>
+Kind: <product | name | personal | technical | other>
 Baseline concepts: <list>
 Card concepts: <list>
 Techniques: <engine: technique, ...>
 Picked: <titles, or none yet>
 ```
 
-Update "Picked" and add a "Forge:" line with the outcome when those happen. Keep
-entries short. Never rewrite earlier entries.
+Update "Picked" and add a "Test:" line with the outcome and the critic name
+used when those happen. Keep entries short. Never rewrite earlier entries.
+Write the entries in the user's language, but keep technique names exactly as
+in the catalog so draw.py can skip them.
 
 ## Naming briefs
 
@@ -187,7 +274,8 @@ When the brief asks for a name:
 ## Card format
 
 Engines return the Title, idea, Mechanism and Cause of death lines. You add
-Concept, Beyond and Constraints in Step 4.
+Concept, Beyond and Constraints in Step 4. Translate the field names into the
+user's language.
 
 ```
 ### <number>. <Title>

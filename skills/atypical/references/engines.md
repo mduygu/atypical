@@ -5,6 +5,7 @@ one, in build mode the load-bearing defaults to keep, and in a later round the
 fields and personas already used. Every engine returns 3 candidates, each with
 Title, the idea in at most 40 words, Mechanism and Cause of death. Engines do not
 grade constraints, rank candidates or comment on how original they are.
+Write the candidates in the language of the brief.
 
 Each engine also gets one technique drawn for this run, with its name and
 description. Use it as a lens on top of your own method: let it choose the field,
@@ -39,7 +40,7 @@ Put the field and the mapping in the "Mechanism" line.
 
 ## Contradiction
 
-1. Use the conflict from Step 1 if there is one. Otherwise name two requirements
+1. Use the named conflict if there is one. Otherwise name two requirements
    of the brief that pull against each other.
 2. Say which kind it is:
    - technical: improving one parameter makes another worse

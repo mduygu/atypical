@@ -1,0 +1,20 @@
+[module]
+role = "Generates ideas beyond the model's defaults: runs the brief as a plain prompt, then shows cards from four engines beside those defaults, and can pressure-test the idea the user picks."
+not_for = "Coached ideation where the user produces the ideas (bmad-brainstorming); a deep test of an idea the user already has (bmad-forge-idea)."
+rules = [
+  "atypical starts only when the user types /atypical, so recommend it by that command rather than running it.",
+  "Choose atypical over bmad-brainstorming when the user wants the model to produce the ideas and to see how they differ from the usual answers; choose bmad-brainstorming when the user wants to generate and develop ideas themselves.",
+  "After an atypical run, an idea the user picked that needs more than atypical's quick test goes to bmad-forge-idea.",
+]
+
+[[routes]]
+kind = "intent"
+when = "The user asks for original, unusual or non-generic ideas or names and is unhappy with generic answers."
+recommend = "atypical"
+why = "It shows the plain-prompt defaults first, then ideas generated without seeing them, so the user can tell what is new."
+
+[[routes]]
+kind = "intent"
+when = "The user picked a card in atypical and wants a longer test with attack and defend roles."
+recommend = "bmad-forge-idea"
+why = "Its personas probe the idea's weak points until the user can act on it or drop it; atypical's forge step hands it the card and its cause of death."

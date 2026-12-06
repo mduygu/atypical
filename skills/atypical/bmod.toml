@@ -1,0 +1,25 @@
+# Both tables in one file: this folder is the atypical module and its one skill.
+
+[bmod]
+code = "atypical"
+version = "0.8.0"
+update_source = "github:mduygu/atypical/skills"
+required_skills = [{ skill = "bmad", version = "7.2.0", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+recommended_skills = [
+  { skill = "bmad-forge-idea", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+  { skill = "bmad-brainstorming", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+]
+pre_install_message = ""
+post_install_message = ""
+tour_highlights = [
+  { skills = ["atypical"], text = "**atypical**: see what a plain prompt gives you, then get ideas from four engines that never saw those defaults, side by side, and pressure-test the one you pick" },
+]
+
+# Empty on purpose: the record is in this file, so the module's one skill is this folder.
+[skill]
+
+# Compact Turn-1 help metadata read by bmad knowledge.py --digest.
+[skill.help]
+phase = "anytime"
+when = "The user wants original or non-generic ideas, names, product features, game mechanics, story premises or side-project concepts, and wants to see how they differ from what a plain prompt returns. Started only by the user typing /atypical."
+not_when = "The user wants to generate ideas themselves with a coach (bmad-brainstorming) or already has one idea to pressure-test (bmad-forge-idea)."

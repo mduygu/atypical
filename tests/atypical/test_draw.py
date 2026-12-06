@@ -1,4 +1,4 @@
-"""Tests for src/atypical/scripts/draw.py. Run: python3 -m unittest discover -s tests/atypical"""
+"""Tests for skills/atypical/scripts/draw.py. Run: python3 -m unittest discover -s tests/atypical"""
 import csv
 import json
 import pathlib
@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-SKILL = pathlib.Path(__file__).resolve().parents[2] / "src" / "atypical"
+SKILL = pathlib.Path(__file__).resolve().parents[2] / "skills" / "atypical"
 SCRIPT = SKILL / "scripts" / "draw.py"
 CATALOG = SKILL / "references" / "techniques.csv"
 ENGINES = {

@@ -9,7 +9,9 @@ repeated runs use different lenses. Techniques that only suit personal briefs
 are skipped unless the brief is personal, and techniques that fit the brief
 kind are preferred. Prints JSON: {engine: {name, category, description}}.
 
-Usage: python3 draw.py [--log PATH] [--kind product|name|personal|technical|other]
+Usage: python3 draw.py [--log PATH|none] [--kind product|name|personal|technical|other]
+
+Pass --log none to ignore the log, as headless runs do.
 """
 import argparse
 import csv
@@ -50,8 +52,11 @@ def main():
     if args.kind != "personal":
         rows = [r for r in rows if not tags(r) <= {"personal"}]
 
-    log = pathlib.Path(args.log)
-    used_text = log.read_text(encoding="utf-8") if log.exists() else ""
+    used_text = ""
+    if args.log and args.log.lower() != "none":
+        log = pathlib.Path(args.log)
+        if log.is_file():
+            used_text = log.read_text(encoding="utf-8")
     fit = KIND_FIT.get(args.kind, set())
 
     picks = {}

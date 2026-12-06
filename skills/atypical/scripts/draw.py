@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.9"
+# ///
 """Draw one technique per engine from references/techniques.csv.
 
 Techniques whose names already appear in the project log are skipped, so

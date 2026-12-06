@@ -2,7 +2,7 @@
 
 [bmod]
 code = "atypical"
-version = "0.8.0"
+version = "1.0.0"
 update_source = "github:mduygu/atypical/skills"
 required_skills = [{ skill = "bmad", version = "7.2.0", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
 recommended_skills = [

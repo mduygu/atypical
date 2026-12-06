@@ -54,7 +54,7 @@ The skill only runs when you call it. It does not trigger on its own.
 
 ### With the BMad Method
 
-atypical is also a single-skill BMad module (code `atypical`). If you use BMad, install it into your project and register it:
+atypical is also a single-skill BMad module (code `atypical`). If you use BMad, install it into the same project as BMad, so BMad can find it, and register it:
 
 ```bash
 npx skills add mduygu/atypical --skill atypical

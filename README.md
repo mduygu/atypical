@@ -38,17 +38,33 @@ Then, in any project:
 
 The skill only runs when you call it. It does not trigger on its own.
 
+### With the BMad Method
+
+atypical is also a single-skill BMad module (code `atypical`). If you use BMad, install it into your project and register it:
+
+```bash
+npx skills add mduygu/atypical --skill atypical
+```
+
+Then run `/bmad setup atypical` in Claude Code. It asks no setup questions. BMad's help will then suggest `/atypical` when you ask for original ideas, and the test step can hand a picked idea to `bmad-forge-idea` for a deeper test.
+
 ## When it helps
 
 It helps most on open briefs: product features, names, side-project ideas, personal decisions. On briefs where the constraints already point to one answer, the plain prompt is often good enough, and the skill shows you that too.
 
 Each run is logged in `.atypical/log.md` in your working folder. A second run on the same brief skips everything you have already seen. In our tests the second round gave different ideas, but the best ones tended to come in the first.
 
-More detail: [docs/usage.md](docs/usage.md). Examples: [examples/](examples/).
+More detail: [docs/usage.md](docs/usage.md). Example: [examples/habit-tracker-name.md](examples/habit-tracker-name.md).
+
+## Limits
+
+- **Cost.** A run starts seven subagents (three for the baseline, four engines). In our tests it took about a minute and cost roughly ten times as much as a plain answer.
+- **It has favorites of its own.** atypical gets away from the plain answers, but run it several times on the same brief and some of its own concepts come back. In a small pilot, metaphors like sourdough starters and tides showed up across unrelated briefs. The log helps within one project; across fresh sessions, expect some repetition.
+- **It does not judge.** The cards are not ranked. Models are poor judges of originality, so the choice stays with you.
 
 ## Status
 
-Early. The skill works and has been tested on product and technical briefs, but there are no benchmark numbers yet. A benchmark that measures how much models and skills fall back to their defaults, without using a model as the judge, is in progress.
+Version 1.0. The skill has been tested on product, name and technical briefs, in English and Turkish, and as a [BMad Method](https://github.com/bmad-code-org/BMAD-METHOD) module. A benchmark that measures how often models and skills fall back to their defaults, without using a model as the judge, is in progress. There are no benchmark numbers yet.
 
 ## Credits
 

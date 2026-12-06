@@ -133,8 +133,9 @@ gave each one. Count only results you have actually received.
 4. List the hard constraints the brief states. If there are none, derive up to 3
    about the job: what it must do, who it is for, what it must not break. Mark
    them "derived". Write them as jobs, not solutions.
-5. For each constraint, write a one-line test that decides met, trade-off or
-   missed. Every check in Step 4 uses these tests and nothing else.
+5. For each constraint, write a test that says when it is met, when it is a
+   trade-off and when it is missed. All three cases, every time. Every check
+   in Step 4 uses these tests and nothing else.
 6. Check the constraints in pairs. If two pull against each other, name the
    conflict.
 7. Map the defaults from the baseline, not from guesses:
@@ -195,8 +196,10 @@ do not judge, rank or grade ideas.
 If you can launch subagents, run one subagent per engine, in parallel. If you
 cannot, run the engines one after another in this conversation.
 
-Wait until every engine has returned. Do not start Step 4 or show any card while
-an engine is still running.
+Send the user one short message when the engines start, naming each engine
+and its technique. Then stay quiet until all of them have returned: no message
+for each engine that finishes. Do not start Step 4 or show any card while an
+engine is still running.
 
 ## Step 4: Cards and choice (user steps 3 and 4)
 
@@ -229,6 +232,10 @@ an engine is still running.
 End with a short side-by-side table: the baseline answers in one column, the
 card titles with their concepts in the other. Do not rank either side or say
 which is better.
+
+The cards and the table belong to step 3, so the message that shows them
+starts with the step 3 marker. Put the step 4 marker on its own line directly
+above the choice menu, in the same message.
 
 Then show the choice menu (user step 4), in the user's language, for example:
 
